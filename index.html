@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Yagüe — Apresentação São Paulo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper:    #FAFAF8;
+  --cream:    #F2F0EB;
+  --linen:    #E0DCD1;
+  --terra:    #8F7652;
+  --terra-lt: #AA9168;
+  --brown:    #1C1E1B;
+  --brown-md: #5E615A;
+  --sage:     #4F5744;
+  --ink:      #111111;
+  --muted:    #757575;
+  --white:    #ffffff;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(247,242,234,0.97); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--linen);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 60px; height: 60px;
+}
+.nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--ink); letter-spacing: 2px; }
+.nav-brand span { color: var(--terra); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--terra); }
+
+/* ── HERO ── */
+.hero { min-height: 100vh; padding-top: 60px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+.hero-left {
+  background: var(--brown);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 64px; position: relative; z-index: 2;
+}
+.hero-left::after {
+  content: ''; position: absolute; right: -40px; top: 0;
+  width: 80px; height: 100%; background: var(--brown);
+  clip-path: polygon(0 0, 0 100%, 100% 100%); z-index: 3;
+}
+.hero-right {
+  background: var(--cream); position: relative;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+.hero-right img {
+  width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;
+}
+.eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--terra-lt); margin-bottom: 32px; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px,5vw,72px); font-weight: 300; line-height: 1.05; color: var(--white); margin-bottom: 12px; }
+.hero-title em { font-style: italic; color: var(--terra-lt); }
+.hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; color: var(--linen); line-height: 1.7; margin-bottom: 40px; max-width: 440px; }
+.terra-line { width: 60px; height: 1px; background: var(--terra); margin-bottom: 28px; }
+.location-tag { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-md); }
+.location-tag span { color: var(--terra-lt); }
+
+.stats-hero { width: 100%; max-width: 380px; }
+.stats-hero-title { font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: var(--terra); margin-bottom: 24px; }
+.stat-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--linen); }
+.stat-row:last-child { border-bottom: none; }
+.stat-label-sm { font-size: 12px; color: var(--muted); }
+.stat-val { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--terra); line-height: 1; }
+.stat-val small { font-size: 11px; color: var(--muted); font-family: 'Jost',sans-serif; display: block; text-align: right; }
+
+/* FILOSOFIA */
+.filosofia { background: var(--terra); padding: 56px 80px; text-align: center; }
+.filosofia-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px,2.2vw,27px); font-style: italic; font-weight: 300; color: var(--white); max-width: 860px; margin: 0 auto; line-height: 1.8; }
+
+/* SECCIONES */
+.section { padding: 96px 80px; max-width: 1200px; margin: 0 auto; }
+.section-label { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--terra); margin-bottom: 14px; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px,4vw,52px); font-weight: 300; line-height: 1.1; color: var(--ink); margin-bottom: 14px; }
+.section-title em { font-style: italic; color: var(--brown-md); }
+.section-intro { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 560px; margin-bottom: 48px; }
+
+/* ── VINHOS ── */
+.wines-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; }
+.wine-card { background: var(--white); border: 1px solid var(--linen); padding: 40px 36px; position: relative; transition: background 0.3s; }
+.wine-card:hover { background: var(--cream); }
+.wine-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--terra); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.wine-card:hover::before { transform: scaleX(1); }
+.wine-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--ink); margin-bottom: 4px; }
+.wine-vintage { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
+.wine-tasting { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.wine-specs { display: grid; grid-template-columns: repeat(2,1fr); gap: 6px; }
+.spec { background: var(--cream); padding: 10px 14px; border-left: 2px solid var(--terra-lt); }
+.spec-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.spec-val { font-size: 13px; color: var(--brown); margin-top: 2px; }
+
+.outras-etiquetas { margin-top: 28px; background: var(--white); border: 1px solid var(--linen); border-left: 3px solid var(--terra); padding: 22px 28px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.outras-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--terra); white-space: nowrap; }
+.outras-list { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--brown); line-height: 1.5; }
+
+/* foto vinhos */
+.wine-hero-photo {
+  width: 100%; height: 340px; object-fit: cover;
+  object-position: center 40%;
+  border: 1px solid var(--linen); margin-bottom: 40px;
+  display: block;
+}
+
+.wine-bottle-img {
+  float: right; height: 220px; width: auto; object-fit: contain;
+  margin: 0 0 16px 20px; opacity: 0.92;
+  transition: transform 0.3s ease;
+}
+.wine-card:hover .wine-bottle-img { transform: translateY(-4px); }
+
+.lodge-card-photo {
+  width: 100%; height: 220px; object-fit: cover;
+  margin-top: 16px; border: 1px solid var(--linen);
+  display: block;
+}
+
+/* ── TERROIR ── */
+.terroir-section { background: var(--brown); padding: 96px 80px; }
+.terroir-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.quote-block { border-left: 2px solid var(--terra); padding: 22px 28px; background: rgba(255,255,255,0.06); margin-bottom: 28px; }
+.quote-text { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; color: var(--linen); line-height: 1.6; margin-bottom: 12px; }
+.quote-author { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-md); }
+.terroir-photo { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+
+/* ── STATS BAR ── */
+.stats-bar { background: var(--terra); padding: 28px 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.solo-item { text-align: center; }
+.solo-num { font-family: 'Cormorant Garamond', serif; font-size: 34px; color: var(--white); line-height: 1; }
+.solo-lbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.72); margin-top: 4px; }
+.solo-sep { width: 1px; height: 36px; background: rgba(255,255,255,0.25); }
+
+/* ── FARM LODGE ── */
+.lodge-section { padding: 96px 80px; max-width: 1200px; margin: 0 auto; }
+
+/* nova galeria 3 fotos */
+.lodge-gallery-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; height: 500px; margin-bottom: 56px; }
+.lodge-gallery-3 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* cards detalhados e separados */
+.lodge-grid-vertical { display: flex; flex-direction: column; gap: 16px; }
+.lodge-card-detailed { background: var(--white); border: 1px solid var(--linen); border-left: 4px solid var(--terra); padding: 36px 40px; transition: transform 0.3s; }
+.lodge-card-detailed:hover { transform: translateX(6px); background: var(--cream); }
+.lodge-card-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+.lodge-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--ink); }
+.lodge-cap { font-size: 11px; letter-spacing: 2px; color: var(--terra); text-transform: uppercase; }
+.lodge-desc { font-size: 15px; color: var(--muted); line-height: 1.7; }
+
+.lodge-includes { margin-top: 40px; background: var(--cream); border: 1px solid var(--linen); padding: 24px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+.lodge-includes span { font-size: 14px; color: var(--brown-md); display: flex; gap: 10px; align-items: center; }
+.lodge-includes span::before { content: '✦'; color: var(--terra); font-size: 11px; }
+
+/* ── EXPERIÊNCIAS ── */
+.exp-section { background: var(--brown); padding: 96px 80px; }
+.exp-inner { max-width: 1200px; margin: 0 auto; }
+.exp-photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; height: 560px; margin-bottom: 48px; }
+.exp-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.exp-photos img:first-child { grid-row: span 2; }
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.exp-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); padding: 40px 32px; position: relative; overflow: hidden; transition: background 0.3s; }
+.exp-card:hover { background: rgba(255,255,255,0.11); }
+.exp-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--terra); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.exp-card:hover::after { transform: scaleX(1); }
+.exp-icon { font-size: 26px; margin-bottom: 18px; display: block; }
+.exp-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--white); margin-bottom: 12px; }
+.exp-desc { font-size: 15px; color: var(--brown-md); line-height: 1.8; }
+.exp-note { display: inline-block; margin-top: 16px; font-size: 11px; letter-spacing: 1px; color: var(--terra-lt); border-top: 1px solid rgba(184,92,56,0.4); padding-top: 12px; width: 100%; }
+
+/* CONTATO */
+.contato-section { background: var(--cream); padding: 80px; }
+.contato-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.contato-photo { width: 100%; height: auto; max-height: 500px; object-fit: cover; object-position: center; display: block; border-radius: 4px; }
+.contato-info { }
+.contato-cta { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px,3vw,46px); font-weight: 300; color: var(--ink); line-height: 1.15; margin-bottom: 36px; }
+.contato-cta em { font-style: italic; color: var(--terra); }
+.contato-info p { font-size: 14px; color: var(--brown-md); line-height: 2.1; }
+.contato-info a { color: var(--terra); text-decoration: none; }
+
+/* FOOTER */
+footer { background: var(--brown); border-top: 1px solid rgba(255,255,255,0.08); padding: 30px 80px; display: flex; justify-content: space-between; align-items: center; }
+.footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--white); }
+.footer-brand span { color: var(--terra-lt); }
+.footer-tag { font-size: 11px; color: var(--brown-md); letter-spacing: 1px; }
+
+/* ANIMACIONES */
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+.hero-left>*{animation:fadeUp .8s ease forwards;opacity:0}
+.hero-left>*:nth-child(1){animation-delay:.1s}
+.hero-left>*:nth-child(2){animation-delay:.25s}
+.hero-left>*:nth-child(3){animation-delay:.4s}
+.hero-left>*:nth-child(4){animation-delay:.55s}
+.hero-left>*:nth-child(5){animation-delay:.65s}
+.stats-hero{animation:fadeUp .8s .4s ease forwards;opacity:0}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 24px} .nav-links{gap:16px}
+  .hero,.terroir-inner,.contato-inner{grid-template-columns:1fr}
+  .hero-left{padding:60px 32px} .hero-left::after{display:none}
+  .hero-right{padding:48px 32px; min-height: 400px;}
+  .filosofia,.section,.terroir-section,.exp-section,.contato-section,.lodge-section,footer,.stats-bar{padding:60px 32px}
+  .wines-grid,.lodge-grid,.exp-grid{grid-template-columns:1fr}
+  .lodge-gallery-3{grid-template-columns:1fr;height:auto}
+  .lodge-card-header{flex-direction:column;align-items:flex-start;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Casa <span>Yagüe</span></div>
+  <ul class="nav-links">
+    <li><a href="#bodega">A Origem</a></li>
+    <li><a href="#vinhos">Vinhos</a></li>
+    <li><a href="#experiencias">Experiências</a></li>
+    <li><a href="#lodge">Alojamiento</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- ══ PÁGINA 1: HERO ══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Trevelin · Patagônia Argentina</div>
+    <h1 class="hero-title" style="color: var(--white); font-style: normal;">Casa Yagüe</h1>
+    <p class="hero-subtitle">Descubra o nosso refúgio no Vale de Trevelin, na imensidão da Patagônia. No quilômetro 63,5 da lendária Ruta 259 e a passos da fronteira chilena, os nossos vinhedos abraçam o Parque Nacional Los Alerces, banhados pelas águas cristalinas do Rio Futaleufú.</p>
+    <div class="terra-line"></div>
+    <div class="location-tag"><span>●</span> Vinhos Australis únicos no mundo</div>
+  </div>
+  <div class="hero-right">
+    <!-- FOTO DE ALTA CALIDAD EN VEZ DE vinos.png -->
+    <img src="175ICLUDSC_1071.jpg" alt="Vinhos Casa Yagüe na Patagônia" onerror="this.src='1008ICLUDSC_5125.jpg'">
+  </div>
+</section>
+
+<!-- FILOSOFIA -->
+<div class="filosofia">
+  <p class="filosofia-text">"Acreditamos que nossos vinhos expressam com sinceridade a essência de Trevelin. Cada garrafa reflete o caráter autêntico do nosso terroir — um lugar único no mundo, e uma forma de vida que nos orgulha compartilhar."</p>
+</div>
+
+<!-- ══ PÁGINA 2: BODEGA E VIÑEDO ══ -->
+<a id="bodega"></a>
+<div class="terroir-section">
+  <div class="terroir-inner">
+    <div>
+      <div class="section-label" style="color:var(--terra-lt)">A Origem</div>
+      <h2 class="section-title" style="color:var(--white)">Bodega e<br><em style="color:var(--linen)">Viñedo</em></h2>
+      <p style="font-size:15px;color:var(--linen);line-height:1.8;margin-bottom:20px">Em 2004, Patricia e Marcelo Yagüe começaram a construir um dos projetos vitivinícolas mais singulares da Argentina. Em 2014, plantaram o primeiro hectare de vinhedo onde ninguém havia tentado antes.</p>
+      
+      <!-- MAS INFO AÑADIDA A LA PAGINA 2 -->
+      <p style="font-size:15px;color:var(--brown-md);line-height:1.8;margin-bottom:28px">O nosso terroir é definido por um clima extremo: ventos intensos, geadas frequentes e uma enorme amplitude térmica que forja o caráter de cada cacho. O solo, de rico material orgânico sobre areia franca, exige um trabalho heroico. Por isso, gerimos os nossos 7 hectares sob um estrito manejo holístico e 100% orgânico, com colheita manual, respeitando a pureza do ecossistema patagônico.</p>
+
+      <div class="stats-hero" style="margin-top: 40px; margin-bottom: 40px;">
+        <div class="stat-row" style="border-color: rgba(255,255,255,0.1);">
+          <span class="stat-label-sm" style="color: var(--linen);">2ª bodega mais austral do mundo</span>
+          <span class="stat-val" style="color: var(--white);">43°S <small style="color: var(--terra-lt);">latitude sul</small></span>
+        </div>
+        <div class="stat-row" style="border-color: rgba(255,255,255,0.1);">
+          <span class="stat-label-sm" style="color: var(--linen);">Produção anual de nicho</span>
+          <span class="stat-val" style="color: var(--white);">~10.000 <small style="color: var(--terra-lt);">garrafas</small></span>
+        </div>
+        <div class="stat-row" style="border-color: rgba(255,255,255,0.1);">
+          <span class="stat-label-sm" style="color: var(--linen);">Altitude do vinhedo</span>
+          <span class="stat-val" style="color: var(--white);">330 m <small style="color: var(--terra-lt);">acima do nível do mar</small></span>
+        </div>
+      </div>
+
+      <!-- Cita removida según feedback -->
+    </div>
+    
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <img class="terroir-photo" src="1008ICLUDSC_5125.jpg" alt="Vinhedo" style="aspect-ratio: 16/9; object-position: center bottom;" onerror="this.style.background='rgba(255,255,255,0.05)'">
+      <img class="terroir-photo" src="115ICLUDSC_0951.jpg" alt="Bodega" style="aspect-ratio: 16/9;" onerror="this.style.background='rgba(255,255,255,0.05)'">
+    </div>
+  </div>
+</div>
+
+<!-- ══ PÁGINA 3: VINHOS (Etiquetas) ══ -->
+<a id="vinhos"></a>
+<div class="section" style="padding-bottom:0">
+  <div class="section-label">Os vinhos</div>
+  <h2 class="section-title">As<br><em>Etiquetas</em></h2>
+  <p class="section-intro">Vinhos frescos, elegantes e frutados, com acidez natural e mineralidade que não existem em nenhum outro lugar do mundo. Cada garrafa é resultado de uma viticultura heroica de mínima intervenção.</p>
+</div>
+
+<div style="padding:0 80px 96px;max-width:1200px;margin:0 auto">
+  <img class="wine-hero-photo"
+    src="139ICLUDSC_1034.jpg"
+    alt="Degustação no vinhedo Casa Yagüe"
+    style="object-position: center center;"
+    onerror="this.style.display='none'">
+
+  <div class="wines-grid">
+    <div class="wine-card">
+      <img class="wine-bottle-img" src="FOTOS_CY/chardonnay.png" alt="Chardonnay">
+      <div class="wine-name">Chardonnay Autêntico</div>
+      <div class="wine-vintage">I.G. Trevelin · Chubut</div>
+      <p class="wine-tasting">Um vinho de profunda identidade patagônica. Amarelo pálido e brilhante, exibe aromas cítricos refinados e flores brancas. No paladar é extremamente puro, com notas vibrantes de maçã verde e marmelo, culminando num frescor incomparável e num elegante final de toque salino. Vinificado em aço inox a 15–16 °C para preservar sua pureza frutícola.</p>
+      <div class="wine-specs">
+        <div class="spec"><div class="spec-label">Variedade</div><div class="spec-val">100% Chardonnay</div></div>
+        <div class="spec"><div class="spec-label">Álcool</div><div class="spec-val">13%</div></div>
+        <div class="spec"><div class="spec-label">pH</div><div class="spec-val">3,10</div></div>
+        <div class="spec"><div class="spec-label">Estágio</div><div class="spec-val">Tanque de aço</div></div>
+      </div>
+    </div>
+    
+    <div class="wine-card">
+      <img class="wine-bottle-img" src="FOTOS_CY/sauvignon blanc.png" alt="Sauvignon Blanc">
+      <div class="wine-name">Sauvignon Blanc</div>
+      <div class="wine-vintage">I.G. Trevelin · Chubut</div>
+      <p class="wine-tasting">A expressão máxima do vento e do clima frio. Apresenta um perfil aromático instigante com intensas notas cítricas, delicadas flores brancas e um caráter herbal muito sutil que reflete a flora nativa. Na boca é refrescante, tenso, de acidez elétrica e perfeitamente equilibrada, terminando com uma mineralidade salina persistente.</p>
+      <div class="wine-specs">
+        <div class="spec"><div class="spec-label">Variedade</div><div class="spec-val">100% Sauv. Blanc</div></div>
+        <div class="spec"><div class="spec-label">Álcool</div><div class="spec-val">11%</div></div>
+        <div class="spec"><div class="spec-label">pH</div><div class="spec-val">3,32</div></div>
+        <div class="spec"><div class="spec-label">Estágio</div><div class="spec-val">Tanque de aço</div></div>
+      </div>
+    </div>
+    
+    <div class="wine-card">
+      <img class="wine-bottle-img" src="FOTOS_CY/pinot noir.png" alt="Pinot Noir">
+      <div class="wine-name">Pinot Noir</div>
+      <div class="wine-vintage">I.G. Trevelin · Chubut</div>
+      <p class="wine-tasting">A elegância da Patagônia engarrafada. Apresenta uma cor rubi pálida e sedutora. No nariz, destacam-se aromas vibrantes de framboesa, morango e cereja ácida, que dão lugar a complexas notas de cogumelos, chão de floresta e terra úmida. Na boca é terroso, suculento, com taninos finos, aveludados e uma acidez que convida a continuar bebendo.</p>
+      <div class="wine-specs">
+        <div class="spec"><div class="spec-label">Variedade</div><div class="spec-val">100% Pinot Noir</div></div>
+        <div class="spec"><div class="spec-label">Álcool</div><div class="spec-val">11,8%</div></div>
+        <div class="spec"><div class="spec-label">pH</div><div class="spec-val">3,66</div></div>
+        <div class="spec"><div class="spec-label">Estágio</div><div class="spec-val">Barrica francesa</div></div>
+      </div>
+    </div>
+    
+    <div class="wine-card">
+      <img class="wine-bottle-img" src="FOTOS_CY/rio frio.png" alt="Río Frío">
+      <div class="wine-name">Río Frío</div>
+      <div class="wine-vintage">I.G. Trevelin · Chubut</div>
+      <p class="wine-tasting">Um corte audacioso que une a sutileza do Pinot Noir com a estrutura fresca do Cabernet Franc. Este blend expressa aromas de framboesa madura e cereja fresca, abraçados por encantadoras notas especiadas (pimenta branca). Na boca é fresco e extremamente suculento, destacando-se por uma acidez brilhante e longa persistência.</p>
+      <div class="wine-specs">
+        <div class="spec"><div class="spec-label">Variedade</div><div class="spec-val">80% PN · 20% CF</div></div>
+        <div class="spec"><div class="spec-label">Álcool</div><div class="spec-val">11,5%</div></div>
+        <div class="spec"><div class="spec-label">pH</div><div class="spec-val">3,64</div></div>
+        <div class="spec"><div class="spec-label">Estágio</div><div class="spec-val">Barrica francesa</div></div>
+      </div>
+    </div>
+
+    <!-- FICHAS FALTANTES -->
+    <div class="wine-card">
+      <img class="wine-bottle-img" src="FOTOS_CY/chardonnay.png" alt="Chardonnay Élevage">
+      <div class="wine-name">Chardonnay Élevage</div>
+      <div class="wine-vintage">I.G. Trevelin · Chubut</div>
+      <p class="wine-tasting">A versão premium do nosso Chardonnay. Fermentado e estagiado em barricas de carvalho francês, ganha complexidade com notas de baunilha, manteiga sutil e frutas de caroço maduras, mantendo a acidez vibrante e a mineralidade que definem o terroir de Trevelin.</p>
+      <div class="wine-specs">
+        <div class="spec"><div class="spec-label">Variedade</div><div class="spec-val">100% Chardonnay</div></div>
+        <div class="spec"><div class="spec-label">Álcool</div><div class="spec-val">13%</div></div>
+        <div class="spec"><div class="spec-label">Estágio</div><div class="spec-val">Barrica francesa</div></div>
+      </div>
+    </div>
+
+    <div class="wine-card">
+      <img class="wine-bottle-img" src="FOTOS_CY/Rose de trevelin.png" alt="Rosé de Trevelin">
+      <div class="wine-name">Rosé de Trevelin</div>
+      <div class="wine-vintage">I.G. Trevelin · Chubut</div>
+      <p class="wine-tasting">Rosé vibrante e delicado, de cor rosa pálido cristalino. Aromas intensos de morango fresco, pétalas de rosa e um toque cítrico. Na boca é leve, refrescante, com uma acidez crocante e um final seco e elegante. A expressão perfeita do verão patagônico.</p>
+    </div>
+
+    <div class="wine-card">
+      <img class="wine-bottle-img" src="FOTOS_CY/abrazo.png" alt="Abrazo Nature 2019">
+      <div class="wine-name">Abrazo Nature 2019</div>
+      <div class="wine-vintage">I.G. Trevelin · Chubut</div>
+      <p class="wine-tasting">Espumante nature sem adição de licor de expedição. Pureza absoluta das uvas patagônicas em cada borbulha. Aromas de maçã verde, amêndoa e notas de panificação. Boca seca, mineral e incisiva, com final persistente e uma frescura incomparável.</p>
+      <div class="wine-specs">
+        <div class="spec"><div class="spec-label">Variedade</div><div class="spec-val">100% Chardonnay</div></div>
+        <div class="spec"><div class="spec-label">Álcool</div><div class="spec-val">11,5%</div></div>
+        <div class="spec"><div class="spec-label">pH</div><div class="spec-val">-</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAMBÉM DISPONÍVEIS -->
+  <div class="outras-etiquetas" style="margin-top: 2px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding-right: 40px;">
+    <div>
+      <div class="outras-label" style="margin-bottom: 16px;">Também disponíveis</div>
+      <div class="outras-list" style="font-size: 22px; line-height: 1.9; color: var(--brown);">
+        Cabernet Franc<br>Blanc de Blancs<br>Marsanne<br>Semillón
+      </div>
+    </div>
+    <img src="FOTOS_CY/vinos.png" alt="Vinhos Casa Yagüe" style="height: 200px; width: auto; object-fit: contain;">
+  </div>
+
+
+</div>
+
+<!-- ══ PÁGINA 4: EXPERIÊNCIAS ══ -->
+<a id="experiencias"></a>
+<div class="exp-section">
+  <div class="exp-inner" style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+    <div>
+      <div class="section-label" style="color:var(--terra-lt)">Experiências</div>
+      <h2 class="section-title" style="color:var(--white);margin-bottom:48px">Visitas &<br><em style="color:var(--linen)">Gastronomia</em></h2>
+      
+      <div style="margin-bottom: 40px;">
+        <div class="exp-title" style="font-size: 24px; margin-bottom: 12px;">Visita Guiada + Degustação</div>
+        <p class="exp-desc">O percurso começa caminhando entre as videiras onde explicamos a viticultura heroica. Logo passamos à bodega para entender o processo de vinificação e culmina numa degustação comentada dos nossos melhores rótulos acompanhada de uma mesa de queijos e frios regionais de excelência.</p>
+        <span class="exp-note" style="border-top:none; padding-top:4px; margin-top:8px;">Exclusivo sob reserva prévia</span>
+      </div>
+      
+      <div>
+        <div class="exp-title" style="font-size: 24px; margin-bottom: 12px;">Almoço na Bodega</div>
+        <p class="exp-desc">Uma jornada gastronômica elaborada com produtos sazonais da nossa própria horta orgânica e produtores locais. Inclui entrada, prato principal e sobremesa, perfeitamente harmonizados com uma seleção especial dos nossos vinhos. A paisagem patagônica através das grandes janelas completa a experiência.</p>
+        <span class="exp-note" style="border-top:none; padding-top:4px; margin-top:8px;">Exclusivo sob reserva prévia</span>
+      </div>
+    </div>
+
+    <!-- foto unica -->
+    <div>
+      <img src="195ICLUDSC_0933-yagues.jpg" alt="Restaurante Casa Yagüe" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border: 1px solid rgba(255,255,255,0.1);">
+    </div>
+  </div>
+</div>
+
+<!-- ══ PÁGINA 5: FARM LODGE ══ -->
+<a id="lodge"></a>
+<div class="lodge-section" style="background: var(--paper);">
+  <div class="section-label">Hospedagem</div>
+  <h2 class="section-title" style="text-transform: uppercase;">Farm Lodge</h2>
+  <p class="section-intro">Viver no campo, imerso no próprio vinhedo. Um refúgio cercado por jardins, lagoas serenas e a autêntica natureza patagônica, oferecendo acesso privado ao rio e vistas ininterruptas para os majestosos picos andinos.</p>
+
+  <!-- NOVA GALERIA DE 3 FOTOS ESPECIFICAS -->
+  <div class="lodge-gallery-3">
+    <img src="lodge de campo.png" alt="Lodge de Campo" onerror="this.style.background='var(--linen)'">
+    <img src="salon.jpg" alt="Salón" onerror="this.style.background='var(--linen)'">
+    <img src="casa bodega.jpeg" alt="Casa Bodega" onerror="this.style.background='var(--linen)'">
+  </div>
+
+  <!-- CASAS SEPARADAS Y DETALLADAS -->
+  <div class="lodge-grid-vertical">
+    
+    <div class="lodge-card-detailed">
+      <div class="lodge-card-header">
+        <span class="lodge-name"><a href="galeria-casa-deck.html" style="color: inherit; text-decoration: none;">Casa Deck</a></span>
+        <span class="lodge-cap">· Até 3 pessoas</span>
+      </div>
+      <p class="lodge-desc">Perfeita para casais ou famílias pequenas. Oferece uma vista deslumbrante diretamente para o vinhedo e a montanha, além de um amplo terraço de madeira com fogão a lenha, garantindo total privacidade no coração da natureza patagônica.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px">
+        <img class="lodge-card-photo" src="FOTOS_CY/casa deck/Screenshot 2026-04-28 095221.png" alt="Casa Deck" style="margin-top:0;height:200px">
+        <img class="lodge-card-photo" src="FOTOS_CY/casa deck/Screenshot 2026-04-28 095233.png" alt="Casa Deck" style="margin-top:0;height:200px">
+      </div>
+    </div>
+
+    <div class="lodge-card-detailed">
+      <div class="lodge-card-header">
+        <span class="lodge-name"><a href="galeria-casa-huerta.html" style="color: inherit; text-decoration: none;">Casa Huerta</a></span>
+        <span class="lodge-cap">· Até 4 pessoas</span>
+      </div>
+      <p class="lodge-desc">Rodeada por um jardim de flores multicoloridas, esta casa acolhedora oferece vistas diretas para a nossa horta orgânica, onde cultivamos os ingredientes da gastronomia, e para o vinhedo. Luminosa, campestre e extremamente acolhedora.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px">
+        <img class="lodge-card-photo" src="FOTOS_CY/casa huerta/Screenshot 2026-05-11 201934.jpg" alt="Casa Huerta" style="margin-top:0;height:200px">
+        <img class="lodge-card-photo" src="FOTOS_CY/casa huerta/Screenshot 2026-05-11 202000.jpg" alt="Casa Huerta" style="margin-top:0;height:200px">
+      </div>
+    </div>
+
+    <div class="lodge-card-detailed">
+      <div class="lodge-card-header">
+        <span class="lodge-name"><a href="galeria-casa-bodega.html" style="color: inherit; text-decoration: none;">Casa Bodega</a></span>
+        <span class="lodge-cap">· Até 4 pessoas</span>
+      </div>
+      <p class="lodge-desc">Situada a poucos passos da área de vinificação, conta com uma maravilhosa galeria com vista ininterrupta para os vinhedos, um jardim totalmente privado e acesso facilitado à piscina. A imersão total no mundo do vinho.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px">
+        <img class="lodge-card-photo" src="FOTOS_CY/casa bodega/c17939d4-ed89-4e8e-aada-d383df11fdcc.jpeg" alt="Casa Bodega" style="margin-top:0;height:200px">
+        <img class="lodge-card-photo" src="FOTOS_CY/casa bodega/018e2d6b-e4aa-4aac-a96c-6cda1d3f3929.jpeg" alt="Casa Bodega" style="margin-top:0;height:200px">
+      </div>
+    </div>
+
+    <div class="lodge-card-detailed">
+      <div class="lodge-card-header">
+        <span class="lodge-name"><a href="galeria-lodge.html" style="color: inherit; text-decoration: none;">Lodge de Campo</a></span>
+        <span class="lodge-cap">· 5 Quartos · Famílias e grupos</span>
+      </div>
+      <p class="lodge-desc">Uma imponente casa de dois andares ideal para retiros ou férias em grupo. Possui uma imensa cozinha totalmente equipada e uma sala de jantar compartilhada onde todos podem se reunir após um dia explorando os glaciares ou degustando vinhos.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px">
+        <img class="lodge-card-photo" src="FOTOS_CY/lodge de campo/frente lodge.jpeg" alt="Lodge de Campo exterior" style="margin-top:0;height:200px">
+        <img class="lodge-card-photo" src="FOTOS_CY/lodge de campo/casa principal 4.jpeg" alt="Lodge de Campo habitacion" style="margin-top:0;height:200px">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="lodge-includes">
+    <span>Café da manhã rústico artesanal</span>
+    <span>Visita guiada completa ao vinhedo</span>
+    <span>Degustação de 3 rótulos exclusivos</span>
+    <span>Espaço exterior e jardins privados</span>
+  </div>
+</div>
+
+<!-- ══ PÁGINA 6: CONTATO ══ -->
+<a id="contato"></a>
+<div class="contato-section">
+  <div class="contato-inner">
+    <img class="contato-photo"
+      src="FOTOS_CY/Patri y Marcelo.jpg"
+      alt="Casa Yagüe"
+      onerror="this.style.background='var(--linen)'">
+    <div class="contato-info">
+      <h2 class="contato-cta">Conheça<br><em>Casa Yagüe</em><br>de perto.</h2>
+      <div class="section-label" style="margin-bottom:20px">Contato</div>
+      <p>📍 Ruta Nacional N° 259, km 63,5<br>Trevelin, Chubut, Patagônia Argentina</p>
+      <p>📞 <a href="tel:+5492945641010">+54 9 2945 641010</a></p>
+      <p>✉️ <a href="mailto:reservas@casayague.com">reservas@casayague.com</a></p>
+      <p>📷 <a href="https://instagram.com/casayague" target="_blank">@casayague</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Casa <span>Yagüe</span> · Vinhos Australis</div>
+  <div class="footer-tag">Trevelin · Patagônia Argentina · Desde 2004</div>
+</footer>
+
+</body>
+</html>
